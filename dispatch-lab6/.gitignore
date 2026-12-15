@@ -6,3 +6,5 @@ __pycache__/
 venv/
 shipments.json
 summary.json
+.vscode/
+dicts.json
