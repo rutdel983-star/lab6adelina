@@ -23,7 +23,7 @@ def _load_dicts():
 
 
 DICTS = _load_dicts()
-PRODUCTS = DICTS["products"]
+PRODUCTS = DICTS["products"]     # ссылка, не копия!
 STATUSES = DICTS["statuses"]
 TRANSPORT = DICTS["transports"]
 
@@ -37,7 +37,6 @@ def _save_dicts():
 
 
 def add_reference(name, value):
-    """Пополнение справочника. True — значение действительно новое."""
     if name not in DICTS:
         raise KeyError(f"нет такого справочника: {name!r}")
     if value in DICTS[name]:
@@ -48,14 +47,10 @@ def add_reference(name, value):
 
 
 def remove_reference(name, value):
-    """5.2 №1: удаление значения из справочника с проверкой ссылок.
-    Возвращает (ok, reason). Проверка ссылок — по индексам реестра
-    (для transports индекса нет — проход по records)."""
     if name not in DICTS:
         raise KeyError(f"нет такого справочника: {name!r}")
     if value not in DICTS[name]:
         return False, "значения нет в справочнике"
-    # проверка ссылок выполняется в main (нужен reg), здесь только удаление
     DICTS[name].discard(value)
     _save_dicts()
     return True, "удалено"

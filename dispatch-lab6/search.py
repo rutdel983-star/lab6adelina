@@ -13,8 +13,7 @@ def by_product(reg, value):
 
 
 def by_destination(reg, value):
-    """5.2 №3: подстрока пункта назначения — проход по records (O(n)),
-    точный индекс для подстроки не работает."""
+    # 5.2 №3: подстрока — проход по records (O(n))
     ids = set()
     for sid, rec in reg.records.items():
         if value in rec["destination"]:

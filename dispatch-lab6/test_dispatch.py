@@ -2,7 +2,7 @@
 import os
 import tempfile
 
-from models import make_shipment, add_reference, remove_reference, DICTS, PRODUCTS
+from models import make_shipment, add_reference, remove_reference
 from storage import Registry
 from search import multi
 from sorting import sort_by_keys
@@ -30,7 +30,7 @@ def cleanup(path):
         os.remove(path)
 
 
-# 1. пересечение с пустым критерием
+# 1. multi: один критерий / пересечение / None
 reg, p = fresh_reg()
 reg.add(make_shipment(1, "2026-01-01", "АИ-92", 1000, "A", "жд", "план"))
 reg.add(make_shipment(2, "2026-01-02", "ДТ", 2000, "B", "жд", "в пути"))
@@ -40,9 +40,9 @@ check(multi(reg, product="АИ-92", status=None) == {1}, "multi: None не уч�
 cleanup(p)
 
 # 2. повторный add_reference
-added1 = add_reference("products", "Тест-Продукт")
-added2 = add_reference("products", "Тест-Продукт")
-check(added1 is True and added2 is False, "add_reference: повторный False")
+a1 = add_reference("products", "Тест-Продукт")
+a2 = add_reference("products", "Тест-Продукт")
+check(a1 is True and a2 is False, "add_reference: повторный False")
 remove_reference("products", "Тест-Продукт")
 
 # 3. удаление последнего id — ключ индекса исчезает
@@ -71,13 +71,13 @@ try:
 except ValueError:
     check(True, "volume 100001 -> ValueError")
 
-# 6. make_shipment после пополнения справочника
+# 6. make_shipment после пополнения
 add_reference("products", "Тест-Продукт2")
 rec = make_shipment(1, "2026-01-01", "Тест-Продукт2", 1000, "A", "жд", "план")
 check(rec["product"] == "Тест-Продукт2", "make_shipment после add_reference")
 remove_reference("products", "Тест-Продукт2")
 
-# 7. edit меняет индексы
+# 7. edit переиндексирует
 reg, p = fresh_reg()
 reg.add(make_shipment(1, "2026-01-01", "АИ-92", 1000, "A", "жд", "план"))
 reg.edit(1, product="ДТ")
@@ -110,7 +110,7 @@ except ValueError:
     check(True, "sort_by_keys: пробел -> ValueError")
 cleanup(p)
 
-# 11. multi: объём от 1000 + продукт + статус
+# 11. multi: три критерия
 reg, p = fresh_reg()
 reg.add(make_shipment(1, "2026-01-01", "АИ-92", 500, "A", "жд", "план"))
 reg.add(make_shipment(2, "2026-01-02", "АИ-92", 1500, "B", "жд", "план"))

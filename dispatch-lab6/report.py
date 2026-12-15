@@ -32,7 +32,6 @@ def summary(reg, ids):
 
 
 def export_summary(reg, path="summary.json"):
-    """5.2 №4: экспорт сводки. При пустом реестре — отказ, не пустой файл."""
     ids = reg.all_ids()
     if not ids:
         return False, "реестр пуст — экспорт отменён"

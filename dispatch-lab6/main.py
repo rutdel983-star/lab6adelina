@@ -73,7 +73,6 @@ def cmd_add_ref(reg):
 
 
 def cmd_remove_ref(reg):
-    """5.2 №1: меню 8 — удаление значения из справочника с проверкой ссылок."""
     name = ask("Справочник (products/statuses/transports): ")
     if name not in DICTS:
         print("нет такого справочника")
@@ -91,7 +90,6 @@ def cmd_remove_ref(reg):
 
 
 def cmd_edit(reg):
-    """5.2 №2: меню 9 — редактирование записи."""
     try:
         sid = int(ask("ID записи: "))
     except ValueError:
@@ -163,7 +161,6 @@ def cmd_summary(reg):
 
 
 def cmd_export(reg):
-    """5.2 №4: экспорт сводки в summary.json."""
     ok, msg = export_summary(reg)
     print(msg)
 

@@ -68,31 +68,23 @@ class Registry:
     def all_ids(self):
         return set(self.records)
 
-    # --- 5.2 №2: редактирование записи ----------------------------
     def edit(self, shipment_id, **fields):
-        """Смена индексированного поля — _index_remove старых,
-        _index_add новых, затем save. Возвращает True/False."""
         rec = self.records.get(shipment_id)
         if rec is None:
             return False
         old = dict(rec)
         rec.update(fields)
-        # переиндексация только если менялись индексируемые поля
         if any(f in fields for f in ("product", "destination", "status")):
             self._index_remove(old)
             self._index_add(rec)
         self.save()
         return True
 
-    # --- 5.2 №1: проверка ссылок на значение справочника ----------
     def has_references(self, name, value):
-        """Есть ли записи, ссылающиеся на value в справочнике name."""
         if name == "products":
             return bool(self.by_product.get(value))
         if name == "statuses":
             return bool(self.by_status.get(value))
-        if name == "destinations":
-            return bool(self.by_destination.get(value))
         if name == "transports":
             return any(r["transport"] == value for r in self.records.values())
         return False
